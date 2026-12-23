@@ -49,6 +49,15 @@ function bulan(n){
   w.innerHTML=`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/><path d="M20 2A18 18 0 0 1 20 38A${rx} 18 0 0 ${k>0?0:1} 20 2Z"${n<14.75?'':' transform="matrix(-1 0 0 1 40 0)"'}/></svg>`;
   w.append(el('b',null,n));return w;
 }
+// animasi huruf jatuh untuk nama tertentu
+const JATUH=/putri\s*akbar/i;
+document.head.append(el('style',null,'.huruf{display:inline-block;white-space:pre;animation:jatuh 3s infinite both}@keyframes jatuh{0%{transform:translateY(-1.2em);opacity:0}15%{transform:translateY(.15em);opacity:1}22%{transform:translateY(-.08em)}28%,85%{transform:none;opacity:1}100%{transform:none;opacity:0}}@media (prefers-reduced-motion:reduce){.huruf{animation:none}}'));
+function namaEl(v){
+  if(!JATUH.test(v))return el('p','nama',v);
+  const p=el('p','nama');p.setAttribute('aria-label',v);
+  [...v].forEach((h,i)=>{const s=el('span','huruf',h);s.style.animationDelay=i*.07+'s';s.setAttribute('aria-hidden','true');p.append(s)});
+  return p;
+}
 function tampil(){
   const th=JADWAL_TAJIL[pilih.value],nol=acuan(),q=cari.value.trim().toLowerCase();
   isi.textContent='';
@@ -56,7 +65,7 @@ function tampil(){
   const kartu=(x,c)=>{
     const k=el('article','regu '+c),b=el('div','badan');
     k.style.setProperty('--w',((x.n-1)%15*137+20)%360);
-    x.nama.forEach(v=>b.append(el('p','nama',v)));
+    x.nama.forEach(v=>b.append(namaEl(v)));
     b.append(el('p','waktu',`${HARI[x.d.getDay()]} malam ${HARI[(x.d.getDay()+1)%7]}, ${x.d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}${pilih.value>1447?' (perkiraan)':''}`));
     k.append(bulan(x.n),b);return k;
   };

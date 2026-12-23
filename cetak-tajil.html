@@ -6,16 +6,11 @@ nav{padding:10px;text-align:center;color:#fff}button,select,nav a{font:inherit;p
 #hal{width:215mm;height:330mm;margin:auto;position:relative;overflow:hidden;background:#fff}
 #latar{position:absolute;inset:0;width:100%;height:100%}
 .a{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.hijau{background:linear-gradient(#15803a,#08491f);color:#fff;border:.8mm solid #e5b93c;box-shadow:0 1.2mm 2mm #0006,inset 0 0 0 .35mm #fff3b0;text-shadow:0 .4mm .6mm #000}
-.kepala{position:absolute;left:5.5mm;width:204mm;top:50.5mm;height:8mm;display:flex;gap:2mm}.kepala b{flex:1;display:grid;grid-template-columns:12mm 1fr 34mm;align-items:center;text-align:center;font-size:3.3mm;border-radius:2.5mm;text-transform:uppercase}
-#isi{position:absolute;left:5.5mm;width:204mm;top:59.3mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,19.7mm);grid-auto-flow:column;gap:.7mm 2mm}
-.k{display:grid;grid-template-columns:12mm 1fr 34mm;border:.4mm solid #d9ab2c;border-radius:2.5mm;background:#fffdf2;overflow:hidden}
-.no{margin:.6mm;border-radius:1.8mm;font:900 5mm/1.1 Georgia,serif;color:#ffe27a;background:linear-gradient(#15803a,#08491f);display:flex;flex-direction:column;align-items:center;justify-content:center}.no i{width:7mm;border-top:.4mm solid #ffe27a;margin:.6mm}
+#isi{position:absolute;left:23.5mm;width:168mm;top:86.5mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,17.4mm);grid-auto-flow:column;gap:3.1mm 4.6mm}
+.no{font:900 5mm/1.1 Georgia,serif;color:#ffe27a;display:flex;flex-direction:column;align-items:center;justify-content:center}.no i{width:7mm;border-top:.4mm solid #ffe27a;margin:.6mm}
 .nm,.tg{display:flex;flex-direction:column;justify-content:center;padding:0 1.2mm;min-width:0}
-.nm{font-weight:700;font-size:3.05mm;line-height:1.02;white-space:nowrap}.nm7{font-size:2.6mm}.ar .nm{font-size:3.9mm;line-height:1.4}
-.nm mark{background:#ffee33;color:inherit}
-.tg{text-align:center;border-left:.3mm solid #d9ab2c;font-size:2.55mm;line-height:1.18;background:#fdf3cf}.tg b{line-height:1;color:#b07d00}
-.info{border:1mm double #0b6128;border-radius:3mm;background:#fff;color:#0b6128;font:900 3.6mm/1.45 Arial;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.nm{font-weight:700;white-space:nowrap}.nm mark{background:#ffee33;color:inherit}
+.tg{text-align:center}.tg b{line-height:1;color:#b07d00}
 
 #hal2{width:215mm;height:330mm;margin:auto;position:relative;overflow:hidden;display:none}#hal2>img{position:absolute;inset:0;width:100%;height:100%}
 .kol{position:absolute;top:78.8mm;width:94.4mm;display:flex;flex-direction:column;gap:1.7mm}#kiri{left:12.2mm}#kanan{left:108.4mm}
@@ -25,17 +20,24 @@ nav{padding:10px;text-align:center;color:#fff}button,select,nav a{font:inherit;p
 .d .nm{background:linear-gradient(#ffffff,#fffbe8 60%,#f6eabd);font-size:3.35mm;line-height:1.1;padding:0 1.5mm}.d .nm7{font-size:2.9mm}
 .d .tg{background:linear-gradient(#fffdf0,#f8e7a6);border:0;font-size:2.5mm;line-height:1.22}
 #tahunbaru{left:42mm;width:130mm;top:26.5mm;height:17.5mm;border-radius:9mm;background:linear-gradient(#1c8a2e,#0a5a1c);border:.7mm solid #e5b93c;font:italic 900 11mm Georgia,serif;color:#ffe45c;text-shadow:0 .7mm .5mm #4a3300}
+/* Ar-Ridwan: kotak emas 3D, 3 nama */
+#isi .d{height:auto;grid-template-columns:11mm 1fr 24.5mm;padding:1mm;gap:.8mm;border-radius:3.6mm;background:linear-gradient(145deg,#fffbd0,#f2c63c 28%,#a56f04 55%,#ffe98a 78%,#b88308);box-shadow:0 0 0 .25mm #6e4a00,0 1.3mm 0 #8a6006,0 1.6mm 0 .25mm #5a3d00,0 2.8mm 2.4mm rgba(50,30,0,.42)}
+#isi .d>div{position:relative;border-radius:2.4mm;box-shadow:inset 0 0 0 .2mm #8a600666,inset 0 .7mm .6mm #fff,inset 0 -.9mm 1.1mm rgba(120,80,0,.28)}
+#isi .no{font-size:5.6mm;box-shadow:inset 0 .8mm .7mm #ffffff80,inset 0 -1.1mm 1.2mm #0008}
+#isi .no::before{content:"";position:absolute;left:.7mm;right:.7mm;top:.6mm;height:42%;border-radius:2mm 2mm 50% 50%;background:linear-gradient(#ffffff66,#ffffff0d)}
+#isi .nm{font-size:3.5mm;line-height:1.3;text-align:center;padding:0 1mm}
+#isi .nm div{white-space:nowrap;overflow:hidden;line-height:4.6mm}
+#isi .nm div+div{border-top:.2mm dashed #c99a2299}
+#isi .tg{font-size:2.35mm;line-height:1.2;padding:0 .5mm}
+#isi .judul{border-radius:3.6mm;border:.9mm solid #e9bd3c;background:linear-gradient(#22a04a,#0b6128 55%,#06401b);box-shadow:0 0 0 .25mm #6e4a00,0 1.3mm 0 #8a6006,0 2.8mm 2.4mm rgba(50,30,0,.42),inset 0 .8mm .7mm #ffffff66;color:#fff;font:700 2.9mm/1.35 Arial;text-shadow:0 .4mm .5mm #000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#isi .judul b{font:900 4mm/1.35 Georgia,serif;color:#ffe45c}
+#tahun-ar{left:41mm;width:133mm;top:21mm;height:21.5mm;border-radius:9mm;background:linear-gradient(#1c8a2e,#0a5a1c);border:.7mm solid #e5b93c;font:italic 900 11mm Georgia,serif;color:#ffe45c;text-shadow:0 .7mm .5mm #4a3300}
 @media print{html,body{width:215mm;height:329.5mm;overflow:hidden;background:none}nav,.kb{display:none!important}#hal,#hal2{zoom:1!important}}
 </style></head><body>
 <nav><a data-kb="KEMBALI" href="tajil.html">Kembali</a><script src="tombol.js"></script><select id="m" aria-label="Masjid"><option>Sukomulyo</option><option>Ar-Ridwan</option></select><select id="th" aria-label="Tahun"></select><button id="cetak" disabled>Cetak / PDF (F4/Folio)</button><div id="info">Memuat data…</div></nav>
-<main id="hal"><img id="latar" alt="" src="img/latar-f4.jpg">
-<div class="a hijau" style="left:34.9mm;top:2.0mm;width:145.7mm;height:30.3mm;border-radius:8mm"><div id="nama" style="font:900 10.5mm/1.2 Georgia,serif;color:#fff6c2"></div><div style="font:700 3.6mm Arial">Gang Pondok Sukorejo Blitar 66121</div></div>
-<div class="a" id="judul" style="left:34.9mm;top:35.1mm;width:145.9mm;height:9.9mm;background:#fdf1bd;font:900 5.6mm Arial;white-space:nowrap"></div>
-<div class="kepala"><b class="hijau"><span>Malam</span><span>Nama Penyumbang</span><span>Hari &amp; Tanggal</span></b><b class="hijau"><span>Malam</span><span>Nama Penyumbang</span><span>Hari &amp; Tanggal</span></b></div>
+<main id="hal"><img id="latar" alt="" src="img/latar-arridwan.jpg">
+<div class="a" id="tahun-ar"></div>
 <div id="isi"></div>
-<div class="a" style="left:11.2mm;top:244.1mm;width:126.6mm;height:52.1mm;background:#fdf3cf;border-radius:3mm;font:italic 3.3mm/1.5 Georgia,serif;padding:0 3mm"><b class="hijau" id="pita" style="font:700 3mm/2 Arial;border-radius:5mm;padding:0 5mm;margin-bottom:2mm"></b><p id="pesan"></p></div>
-<div class="a hijau" style="left:5.1mm;top:300.7mm;width:58.2mm;height:20.7mm;border-radius:5mm;font:700 3.3mm/1.4 Arial">Takjil Tadarus<br>Se-ikhlasnya</div>
-<div class="a hijau" style="left:79.6mm;top:300.7mm;width:58.2mm;height:20.7mm;border-radius:5mm;font:700 3.3mm/1.4 Arial">Mohon diantar<br>di Serambi Masjid</div>
 </main>
 <main id="hal2"><img alt="" src="img/latar-sukomulyo.jpg"><div class="a" id="tahunbaru"></div><div class="kol" id="kiri"></div><div class="kol" id="kanan"></div></main>
 <script>
@@ -59,11 +61,6 @@ let regu=[],awal={};
 function gambar(){
   const th=+$('th').value,m=$('m').value,ar=m==='Ar-Ridwan';
   const teks=n=>{const d=new Date(awal[th]);d.setDate(d.getDate()+n-1);return `<span>${HARI[d.getDay()]} malam ${HARI[(d.getDay()+1)%7]}</span><span>${d.getDate()}-${BLN[d.getMonth()]}-${d.getFullYear()}</span>`};
-  $('nama').textContent='Masjid '+m;
-  $('judul').textContent=`JADWAL KONSUMSI TADARUS ${th}H/${awal[th].getFullYear()}M`;
-  $('pita').textContent=`Masjid ${m} Gg. Pondok Sukorejo Blitar`;
-  $('pesan').innerHTML=`“Konsumsi / takjil tadarus se-ikhlasnya, mohon diantar saat tadarus setelah sholat Tarawih. Ta’mir Masjid ${m} mengucapkan terima kasih, semoga Allah SWT mencatatnya sebagai amal hasanah dan barokah. Aamiin.”`;
-  $('isi').className=ar?'ar':'';
   const kartu=(i,kelas)=>{
     const x=regu.find(r=>+r.tahun===th&&String(r.masjid).trim()===m&&+r.malam===i+1)||{};
     const nama=Object.keys(x).filter(k=>k.startsWith('nama_')).map(k=>String(x[k]).trim()).filter(v=>v&&v!=='-');
@@ -76,7 +73,12 @@ function gambar(){
   if(suko){
     const d=semua('d');$('kiri').innerHTML=d.slice(0,7).join('');$('kanan').innerHTML=d.slice(7).join('');
     $('tahunbaru').style.display=th===1448?'none':'flex';$('tahunbaru').textContent=`Romadhon ${th}H`;
-  }else $('isi').innerHTML=semua('k').join('')+'<div class="info">TAKJIL TADARUS<br>PUTRA &amp; PUTRI</div>';
+  }else{
+    $('isi').innerHTML=semua('d').join('')+`<div class="judul">JADWAL TAKJIL TADARUS<b>${th}H / ${awal[th].getFullYear()}M</b>Se-ikhlasnya</div>`;
+    $('tahun-ar').style.display=th===1448?'none':'flex';$('tahun-ar').textContent=`Romadhon ${th}H`;
+    // nama panjang dikecilkan agar tidak terpotong
+    document.querySelectorAll('#isi .nm div').forEach(e=>{let f=3.5;e.style.fontSize='';while(e.scrollWidth>e.clientWidth&&f>2.2){f-=.1;e.style.fontSize=f+'mm'}});
+  }
   $('info').textContent=th>1447?'Tanggal masih perkiraan sampai sidang isbat.':'';
 }
 (async()=>{try{

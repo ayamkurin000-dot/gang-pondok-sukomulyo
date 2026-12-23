@@ -65,8 +65,9 @@ function tampil(){
   const kartu=(x,c)=>{
     const k=el('article','regu '+c),b=el('div','badan');
     k.style.setProperty('--w',((x.n-1)%15*137+20)%360);
-    // Ar-Ridwan selalu 3 baris: yang kurang diisi tanda -
-    const baris=masjid.value==='Ar-Ridwan'?[...x.nama,'-','-','-'].slice(0,Math.max(3,x.nama.length)):x.nama;
+    // Sukomulyo selalu 6 baris, Ar-Ridwan 3 baris: yang kurang diisi tanda -
+    const min=masjid.value==='Ar-Ridwan'?3:6;
+    const baris=[...x.nama,...Array(Math.max(0,min-x.nama.length)).fill('-')];
     baris.forEach(v=>b.append(namaEl(v)));
     b.append(el('p','waktu',`${HARI[x.d.getDay()]} malam ${HARI[(x.d.getDay()+1)%7]}, ${x.d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}${pilih.value>1447?' (perkiraan)':''}`));
     k.append(bulan(x.n),b);return k;

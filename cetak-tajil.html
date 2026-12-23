@@ -16,7 +16,16 @@ nav{padding:10px;text-align:center;color:#fff}button,select,nav a{font:inherit;p
 .nm mark{background:#ffee33;color:inherit}
 .tg{text-align:center;border-left:.3mm solid #d9ab2c;font-size:2.55mm;line-height:1.18;background:#fdf3cf}.tg b{line-height:1;color:#b07d00}
 .info{border:1mm double #0b6128;border-radius:3mm;background:#fff;color:#0b6128;font:900 3.6mm/1.45 Arial;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-@media print{html,body{width:215mm;height:329.5mm;overflow:hidden;background:none}nav,.kb{display:none!important}#hal{zoom:1!important}}
+
+#hal2{width:215mm;height:330mm;margin:auto;position:relative;overflow:hidden;display:none}#hal2>img{position:absolute;inset:0;width:100%;height:100%}
+.kol{position:absolute;top:78.8mm;width:94.4mm;display:flex;flex-direction:column;gap:1.7mm}#kiri{left:12.2mm}#kanan{left:108.4mm}
+.d{height:24.9mm;display:grid;grid-template-columns:11.5mm 1fr 29mm;border-radius:3.2mm;padding:.9mm;gap:.9mm;background:linear-gradient(145deg,#fff3ae,#e6b92f 35%,#a87708 75%,#f4d766);box-shadow:0 1.5mm 0 #7a5605,0 2.3mm 2.2mm rgba(40,30,0,.45)}
+.d>div{border-radius:2.2mm;min-width:0;display:flex;flex-direction:column;justify-content:center;box-shadow:inset 0 .6mm .5mm #fff9,inset 0 -.8mm 1mm rgba(90,60,0,.25)}
+.d .no{margin:0;border-radius:2.2mm;font-size:5.4mm;background:linear-gradient(#2cb04a,#0c6a25 55%,#06451a);text-shadow:0 .5mm .5mm #000;box-shadow:inset 0 .7mm .6mm #ffffff70,inset 0 -1mm 1mm #0007}
+.d .nm{background:linear-gradient(#ffffff,#fffbe8 60%,#f6eabd);font-size:3.35mm;line-height:1.1;padding:0 1.5mm}.d .nm7{font-size:2.9mm}
+.d .tg{background:linear-gradient(#fffdf0,#f8e7a6);border:0;font-size:2.5mm;line-height:1.22}
+#tahunbaru{left:42mm;width:130mm;top:26.5mm;height:17.5mm;border-radius:9mm;background:linear-gradient(#1c8a2e,#0a5a1c);border:.7mm solid #e5b93c;font:italic 900 11mm Georgia,serif;color:#ffe45c;text-shadow:0 .7mm .5mm #4a3300}
+@media print{html,body{width:215mm;height:329.5mm;overflow:hidden;background:none}nav,.kb{display:none!important}#hal,#hal2{zoom:1!important}}
 </style></head><body>
 <nav><a data-kb="KEMBALI" href="tajil.html">Kembali</a><script src="tombol.js"></script><select id="m" aria-label="Masjid"><option>Sukomulyo</option><option>Ar-Ridwan</option></select><select id="th" aria-label="Tahun"></select><button id="cetak" disabled>Cetak / PDF (F4/Folio)</button><div id="info">Memuat data…</div></nav>
 <main id="hal"><img id="latar" alt="" src="img/latar-f4.jpg">
@@ -28,6 +37,7 @@ nav{padding:10px;text-align:center;color:#fff}button,select,nav a{font:inherit;p
 <div class="a hijau" style="left:5.1mm;top:300.7mm;width:58.2mm;height:20.7mm;border-radius:5mm;font:700 3.3mm/1.4 Arial">Takjil Tadarus<br>Se-ikhlasnya</div>
 <div class="a hijau" style="left:79.6mm;top:300.7mm;width:58.2mm;height:20.7mm;border-radius:5mm;font:700 3.3mm/1.4 Arial">Mohon diantar<br>di Serambi Masjid</div>
 </main>
+<main id="hal2"><img alt="" src="img/latar-sukomulyo.jpg"><div class="a" id="tahunbaru"></div><div class="kol" id="kiri"></div><div class="kol" id="kanan"></div></main>
 <script>
 const ID='1e76F87_5pAlCEwM2DZJEUPTJ4sw5LZEDmc-j8s5Fwww';
 const $=i=>document.getElementById(i);
@@ -54,12 +64,19 @@ function gambar(){
   $('pita').textContent=`Masjid ${m} Gg. Pondok Sukorejo Blitar`;
   $('pesan').innerHTML=`“Konsumsi / takjil tadarus se-ikhlasnya, mohon diantar saat tadarus setelah sholat Tarawih. Ta’mir Masjid ${m} mengucapkan terima kasih, semoga Allah SWT mencatatnya sebagai amal hasanah dan barokah. Aamiin.”`;
   $('isi').className=ar?'ar':'';
-  $('isi').innerHTML=Array.from({length:15},(_,i)=>{
+  const kartu=(i,kelas)=>{
     const x=regu.find(r=>+r.tahun===th&&String(r.masjid).trim()===m&&+r.malam===i+1)||{};
     const nama=Object.keys(x).filter(k=>k.startsWith('nama_')).map(k=>String(x[k]).trim()).filter(v=>v&&v!=='-');
     while(nama.length<(ar?3:6))nama.push('-');
-    return `<div class="k"><div class="no">${i+1}<i></i>${i+16}</div><div class="nm${nama.length>6?' nm7':''}">${nama.map(v=>`<div>${/putri\s*akbar/i.test(v)?`<mark>${aman(v)}</mark>`:aman(v)}</div>`).join('')}</div><div class="tg">${teks(i+1)}<b>&amp;</b>${teks(i+16)}</div></div>`;
-  }).join('')+'<div class="info">TAKJIL TADARUS<br>PUTRA &amp; PUTRI</div>';
+    return `<div class="${kelas}"><div class="no">${i+1}<i></i>${i+16}</div><div class="nm${nama.length>6?' nm7':''}">${nama.map(v=>`<div>${/putri\s*akbar/i.test(v)?`<mark>${aman(v)}</mark>`:aman(v)}</div>`).join('')}</div><div class="tg">${teks(i+1)}<b>&amp;</b>${teks(i+16)}</div></div>`;
+  };
+  const semua=kelas=>Array.from({length:15},(_,i)=>kartu(i,kelas));
+  const suko=!ar;
+  $('hal').style.display=suko?'none':'block';$('hal2').style.display=suko?'block':'none';
+  if(suko){
+    const d=semua('d');$('kiri').innerHTML=d.slice(0,7).join('');$('kanan').innerHTML=d.slice(7).join('');
+    $('tahunbaru').style.display=th===1448?'none':'flex';$('tahunbaru').textContent=`Romadhon ${th}H`;
+  }else $('isi').innerHTML=semua('k').join('')+'<div class="info">TAKJIL TADARUS<br>PUTRA &amp; PUTRI</div>';
   $('info').textContent=th>1447?'Tanggal masih perkiraan sampai sidang isbat.':'';
 }
 (async()=>{try{
@@ -73,6 +90,6 @@ function gambar(){
   $('th').onchange=$('m').onchange=gambar;gambar();$('cetak').disabled=false;
 }catch(e){$('info').textContent='Google Sheet belum terbaca. Periksa internet lalu muat ulang.'}})();
 $('cetak').onclick=()=>{document.title=`Jadwal Tadarus ${$('m').value} ${$('th').value}H`;print()};
-const pas=()=>$('hal').style.zoom=Math.min(1,innerWidth/820);pas();onresize=pas;
-onbeforeprint=()=>$('hal').style.zoom=1;onafterprint=pas;
+const zum=z=>['hal','hal2'].forEach(i=>$(i).style.zoom=z);const pas=()=>zum(Math.min(1,innerWidth/820));pas();onresize=pas;
+onbeforeprint=()=>zum(1);onafterprint=pas;
 </script></body></html>

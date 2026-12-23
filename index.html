@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu Utama — Gang Pondok Sukomulyo</title>
+<meta name="description" content="Menu utama: Arisan Qurban, Iuran / Kas Lingkungan, Infaq Musholla &amp; Kas Arwah, dan Kas Yasinan Gang Pondok Sukomulyo.">
+<meta name="theme-color" content="#0b1511">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Menu Utama — Gang Pondok Sukomulyo">
+<meta property="og:description" content="Arisan Qurban, Iuran / Kas Lingkungan, Infaq Musholla &amp; Kas Arwah, Kas Yasinan.">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@800&display=swap">
+<style>
+/* 4 tombol besar memenuhi layar HP: pil berbingkai emas + lingkaran logo di kiri. */
+:root{
+  --bg:#0b1511;
+  --pad:16px; --gap:clamp(12px,2.4dvh,22px); --dep:8px;
+  --vpad:calc(2*var(--pad) + env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));
+  --d:min(max(84px,calc((100vh - var(--vpad) - 3*var(--gap) - var(--dep))/4)),36vw); /* diameter lingkaran = tinggi satu baris */
+  --fs:20px;
+  --emas:linear-gradient(180deg,#fff0a0 0%,#f0b92b 38%,#c98a0b 70%,#f3cd4f 100%);
+  --emas-gelap:#6b4300;
+  --font:"Montserrat","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --font-judul:"Anton","Oswald","Bebas Neue",Impact,"Haettenschweiler","Arial Narrow Bold","Arial Narrow",sans-serif; /* huruf tebal sempit: teks bisa besar */
+  --focus:#6cb0ff;
+}
+@supports (height:100dvh){:root{--d:min(max(84px,calc((100dvh - var(--vpad) - 3*var(--gap) - var(--dep))/4)),36vw)}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(120% 70% at 50% 0%,#17402b 0%,var(--bg) 62%) var(--bg);color:#fff;font-family:var(--font);-webkit-tap-highlight-color:transparent}
+.menu{
+  position:relative;z-index:1; /* di atas kanvas ular yang lewat 'di bawah' tombol */
+  min-height:100vh;min-height:100dvh;margin:0 auto;max-width:560px;
+  display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;gap:var(--gap);
+  padding:max(var(--pad),env(safe-area-inset-top,0px)) max(var(--pad),env(safe-area-inset-right,0px))
+          max(var(--pad),env(safe-area-inset-bottom,0px)) max(var(--pad),env(safe-area-inset-left,0px));
+}
+.tombol{--depth:var(--dep);position:relative;display:block;width:100%;height:var(--d);color:#fff;text-decoration:none;cursor:pointer;transition:transform .08s ease-out}
+/* pil */
+.pil{
+  position:absolute;z-index:1;left:calc(var(--d)*.38);right:0;top:50%;height:calc(var(--d)*.82);transform:translateY(-50%);
+  display:flex;align-items:center;overflow:hidden;
+  padding-left:calc(var(--d)*.64);padding-right:calc(var(--d)*.1);
+  border:calc(var(--d)*.035) solid transparent;border-radius:999px;
+  background:linear-gradient(180deg,var(--c1) 0%,var(--c2) 55%,var(--c3) 100%) padding-box,var(--emas) border-box;
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.2),0 var(--depth) 0 var(--emas-gelap),0 calc(var(--depth) + 8px) 16px rgba(0,0,0,.45);
+  transition:box-shadow .08s ease-out;
+}
+.pil::after{content:"";position:absolute;z-index:0;left:3%;right:3%;top:5%;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.03));pointer-events:none}
+/* lingkaran logo: gambar lencana utuh (ring emas + pita sudah di dalam gambar) */
+.bulat{position:absolute;z-index:2;left:0;top:0;width:var(--d);height:var(--d)}
+.foto{display:block;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 var(--depth) 0 rgba(70,40,0,.9)) drop-shadow(0 calc(var(--depth) + 6px) 9px rgba(0,0,0,.5));transition:filter .08s ease-out}
+/* judul */
+.judul{position:relative;z-index:1;flex:1;min-width:0;text-align:center;font:400 var(--fs)/1.04 var(--font-judul);letter-spacing:.02em}
+.judul span{display:block;width:max-content;margin:0 auto;color:#fff;white-space:nowrap;-webkit-text-stroke:calc(var(--fs)*.15) var(--s);paint-order:stroke fill;text-shadow:0 2px 0 var(--s),0 3px 0 var(--s),0 6px 5px rgba(0,0,0,.4)}
+/* warna tiap tombol */
+.warna-hijau {--c1:#44c84f;--c2:#1f9a2e;--c3:#127420;--s:#0f4226}
+.warna-oranye{--c1:#ffae45;--c2:#f27c12;--c3:#d25a06;--s:#6b3507}
+.warna-biru  {--c1:#46a2ff;--c2:#1f6fe0;--c3:#1250b0;--s:#1b3568}
+.warna-ungu  {--c1:#b955ec;--c2:#8a2bc4;--c3:#621896;--s:#3a1f60}
+.tombol:active{transform:translateY(calc(var(--dep) - 2px));--depth:2px}
+.tombol:focus-visible{outline:3px solid var(--focus);outline-offset:6px;border-radius:999px}
+/* baris berisi dua tombol logo saja (tanpa teks), berdampingan 1 baris */
+.baris{display:flex;justify-content:center;align-items:center;gap:clamp(12px,5vw,32px);width:100%}
+.logo-btn{width:var(--d);max-width:calc(50% - clamp(6px,2.5vw,16px));height:auto;aspect-ratio:1}
+.logo-btn .foto{height:auto}
+.info{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,24px);padding:12px 20px;border-radius:999px;background:#fff;color:#10241a;border:3px solid #000;font:800 13px/1.2 var(--font);box-shadow:0 4px 0 #000;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:10;white-space:nowrap}
+.info.tampil{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.tombol,.pil,.foto,.info{transition:none}}
+</style>
+</head>
+<body>
+
+<nav class="menu" aria-label="Menu utama">
+
+  <!-- 1. Arisan Qurban -->
+  <a class="tombol warna-hijau" href="arisan.html">
+    <span class="bulat"><img class="foto" src="img/logo-arisan.webp" alt="" width="420" height="420"></span>
+    <span class="pil">
+      <span class="judul"><span>ARISAN</span><span>QURBAN</span></span>
+    </span>
+  </a>
+
+  <!-- 2. Iuran / Kas Lingkungan. Belum ada halaman: ganti href="#" dengan nama file, hapus data-segera -->
+  <a class="tombol warna-oranye" href="#" data-segera>
+    <span class="bulat"><img class="foto" src="img/logo-lingkungan.webp" alt="" width="420" height="420"></span>
+    <span class="pil">
+      <span class="judul"><span>IURAN / KAS</span><span>LINGKUNGAN</span></span>
+    </span>
+  </a>
+
+  <!-- 3. Baris: Musholla & Kas Arwah | Kas Yasinan (logo saja). Belum ada halaman: ganti href="#" dengan nama file, hapus data-segera -->
+  <div class="baris">
+    <a class="tombol logo-btn" href="#" data-segera aria-label="Musholla &amp; Kas Arwah">
+      <img class="foto" src="img/logo-musholla.webp" alt="" width="420" height="420">
+    </a>
+    <a class="tombol logo-btn" href="#" data-segera aria-label="Kas Yasinan">
+      <img class="foto" src="img/logo-yasinan.webp" alt="" width="420" height="420">
+    </a>
+  </div>
+
+  <!-- 4. Baris: Daftar Ta'jil Tadarus | Daftar Imam Tarawih (logo saja). Rencana halaman: tajil.html dan imam.html -->
+  <div class="baris">
+    <a class="tombol logo-btn" href="tajil.html" aria-label="Daftar Ta'jil Tadarus">
+      <img class="foto" src="img/logo-tajil.webp" alt="" width="420" height="420">
+    </a>
+    <a class="tombol logo-btn" href="imam.html" aria-label="Daftar Imam Tarawih">
+      <img class="foto" src="img/logo-imam.webp" alt="" width="420" height="420">
+    </a>
+  </div>
+
+</nav>
+
+<div class="info" id="info" role="status" aria-live="polite">Halaman ini segera hadir</div>
+
+<script>
+(function(){
+  var root=document.documentElement, judul=[].slice.call(document.querySelectorAll('.judul')), bulat=document.querySelector('.bulat');
+  var SKALA=.5; // ubah angka ini untuk mengatur ukuran teks (1 = ukuran penuh)
+  // Ukuran huruf dicari per tombol: judul pendek bisa besar, judul panjang mengecil sampai muat di dalam pil.
+  function keluar(j){
+    var lebar=[].some.call(j.children,function(s){return s.offsetWidth>j.clientWidth*.97});
+    return lebar || j.offsetHeight>bulat.offsetHeight*.66;
+  }
+  function pas(){
+    judul.forEach(function(j){
+      var fs=64; j.style.setProperty('--fs',fs+'px');
+      while(fs>8 && keluar(j)){ fs-=.5; j.style.setProperty('--fs',fs+'px'); }
+      fs*=SKALA; j.style.setProperty('--fs',fs+'px'); // teks judul = 50% dari ukuran maksimal yang muat
+    });
+  }
+  pas();
+  window.addEventListener('resize',pas); window.addEventListener('orientationchange',pas);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(pas);
+
+  var info=document.getElementById('info'), t;
+  [].forEach.call(document.querySelectorAll('[data-segera]'),function(a){
+    a.addEventListener('click',function(e){
+      e.preventDefault(); info.classList.add('tampil');
+      clearTimeout(t); t=setTimeout(function(){info.classList.remove('tampil')},1800);
+    });
+  });
+})();
+</script>
+<script src="ular-listrik.js" defer></script>
+</body>
+</html>

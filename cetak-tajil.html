@@ -1,0 +1,78 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cetak Jadwal Konsumsi Tadarus</title><style>
+@page{size:215mm 330mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Arial,sans-serif;background:#555;color:#10231a}
+nav{padding:10px;text-align:center;color:#fff}button,select,nav a{font:inherit;padding:8px 14px;margin:4px;color:inherit}button,select{color:#000}
+#hal{width:215mm;height:330mm;margin:auto;position:relative;overflow:hidden;background:#fff}
+#latar{position:absolute;inset:0;width:100%;height:100%}
+.a{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.hijau{background:linear-gradient(#15803a,#08491f);color:#fff;border:.8mm solid #e5b93c;box-shadow:0 1.2mm 2mm #0006,inset 0 0 0 .35mm #fff3b0;text-shadow:0 .4mm .6mm #000}
+.kepala{position:absolute;left:5.5mm;width:204mm;top:50.5mm;height:8mm;display:flex;gap:2mm}.kepala b{flex:1;display:grid;grid-template-columns:12mm 1fr 34mm;align-items:center;text-align:center;font-size:3.3mm;border-radius:2.5mm;text-transform:uppercase}
+#isi{position:absolute;left:5.5mm;width:204mm;top:59.3mm;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,19.7mm);grid-auto-flow:column;gap:.7mm 2mm}
+.k{display:grid;grid-template-columns:12mm 1fr 34mm;border:.4mm solid #d9ab2c;border-radius:2.5mm;background:#fffdf2;overflow:hidden}
+.no{margin:.6mm;border-radius:1.8mm;font:900 5mm/1.1 Georgia,serif;color:#ffe27a;background:linear-gradient(#15803a,#08491f);display:flex;flex-direction:column;align-items:center;justify-content:center}.no i{width:7mm;border-top:.4mm solid #ffe27a;margin:.6mm}
+.nm,.tg{display:flex;flex-direction:column;justify-content:center;padding:0 1.2mm;min-width:0}
+.nm{font-weight:700;font-size:3.05mm;line-height:1.02;white-space:nowrap}.nm7{font-size:2.6mm}.ar .nm{font-size:3.9mm;line-height:1.4}
+.nm mark{background:#ffee33;color:inherit}
+.tg{text-align:center;border-left:.3mm solid #d9ab2c;font-size:2.55mm;line-height:1.18;background:#fdf3cf}.tg b{line-height:1;color:#b07d00}
+.info{border:1mm double #0b6128;border-radius:3mm;background:#fff;color:#0b6128;font:900 3.6mm/1.45 Arial;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+@media print{html,body{width:215mm;height:329.5mm;overflow:hidden;background:none}nav,.kb{display:none!important}#hal{zoom:1!important}}
+</style></head><body>
+<nav><a data-kb="KEMBALI" href="tajil.html">Kembali</a><script src="tombol.js"></script><select id="m" aria-label="Masjid"><option>Sukomulyo</option><option>Ar-Ridwan</option></select><select id="th" aria-label="Tahun"></select><button id="cetak" disabled>Cetak / PDF (F4/Folio)</button><div id="info">Memuat data…</div></nav>
+<main id="hal"><img id="latar" alt="" src="img/latar-f4.jpg">
+<div class="a hijau" style="left:34.9mm;top:2.0mm;width:145.7mm;height:30.3mm;border-radius:8mm"><div id="nama" style="font:900 10.5mm/1.2 Georgia,serif;color:#fff6c2"></div><div style="font:700 3.6mm Arial">Gang Pondok Sukorejo Blitar 66121</div></div>
+<div class="a" id="judul" style="left:34.9mm;top:35.1mm;width:145.9mm;height:9.9mm;background:#fdf1bd;font:900 5.6mm Arial;white-space:nowrap"></div>
+<div class="kepala"><b class="hijau"><span>Malam</span><span>Nama Penyumbang</span><span>Hari &amp; Tanggal</span></b><b class="hijau"><span>Malam</span><span>Nama Penyumbang</span><span>Hari &amp; Tanggal</span></b></div>
+<div id="isi"></div>
+<div class="a" style="left:11.2mm;top:244.1mm;width:126.6mm;height:52.1mm;background:#fdf3cf;border-radius:3mm;font:italic 3.3mm/1.5 Georgia,serif;padding:0 3mm"><b class="hijau" id="pita" style="font:700 3mm/2 Arial;border-radius:5mm;padding:0 5mm;margin-bottom:2mm"></b><p id="pesan"></p></div>
+<div class="a hijau" style="left:5.1mm;top:300.7mm;width:58.2mm;height:20.7mm;border-radius:5mm;font:700 3.3mm/1.4 Arial">Takjil Tadarus<br>Se-ikhlasnya</div>
+<div class="a hijau" style="left:79.6mm;top:300.7mm;width:58.2mm;height:20.7mm;border-radius:5mm;font:700 3.3mm/1.4 Arial">Mohon diantar<br>di Serambi Masjid</div>
+</main>
+<script>
+const ID='1e76F87_5pAlCEwM2DZJEUPTJ4sw5LZEDmc-j8s5Fwww';
+const $=i=>document.getElementById(i);
+async function ambil(tab,wajib){
+  const r=await fetch(`https://docs.google.com/spreadsheets/d/${ID}/gviz/tq?tqx=out:json&headers=1&sheet=${tab}`,{cache:'no-store'});
+  const t=await r.text(),j=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+  const h=(j.table?.cols||[]).map(c=>c.label.trim().toLowerCase());
+  if(!wajib.every(w=>h.includes(w)))throw Error(tab);
+  return j.table.rows.map(b=>Object.fromEntries(h.map((k,i)=>[k,b.c[i]?.v??''])));
+}
+function tgl(v){
+  let m=String(v).match(/^Date\((\d+),(\d+),(\d+)/);if(m)return new Date(+m[1],+m[2],+m[3]);
+  m=String(v).match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m)return new Date(+m[1],m[2]-1,+m[3]);
+  m=String(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);return m?new Date(+m[3],m[2]-1,+m[1]):null;
+}
+const HARI=['Ahad','Senin','Selasa','Rabu','Kamis',"Jum'at",'Sabtu'],BLN='Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des'.split(' ');
+const aman=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+let regu=[],awal={};
+function gambar(){
+  const th=+$('th').value,m=$('m').value,ar=m==='Ar-Ridwan';
+  const teks=n=>{const d=new Date(awal[th]);d.setDate(d.getDate()+n-1);return `<span>${HARI[d.getDay()]} malam ${HARI[(d.getDay()+1)%7]}</span><span>${d.getDate()}-${BLN[d.getMonth()]}-${d.getFullYear()}</span>`};
+  $('nama').textContent='Masjid '+m;
+  $('judul').textContent=`JADWAL KONSUMSI TADARUS ${th}H/${awal[th].getFullYear()}M`;
+  $('pita').textContent=`Masjid ${m} Gg. Pondok Sukorejo Blitar`;
+  $('pesan').innerHTML=`“Konsumsi / takjil tadarus se-ikhlasnya, mohon diantar saat tadarus setelah sholat Tarawih. Ta’mir Masjid ${m} mengucapkan terima kasih, semoga Allah SWT mencatatnya sebagai amal hasanah dan barokah. Aamiin.”`;
+  $('isi').className=ar?'ar':'';
+  $('isi').innerHTML=Array.from({length:15},(_,i)=>{
+    const x=regu.find(r=>+r.tahun===th&&String(r.masjid).trim()===m&&+r.malam===i+1)||{};
+    const nama=Object.keys(x).filter(k=>k.startsWith('nama_')).map(k=>String(x[k]).trim()).filter(v=>v&&v!=='-');
+    while(nama.length<(ar?3:6))nama.push('-');
+    return `<div class="k"><div class="no">${i+1}<i></i>${i+16}</div><div class="nm${nama.length>6?' nm7':''}">${nama.map(v=>`<div>${/putri\s*akbar/i.test(v)?`<mark>${aman(v)}</mark>`:aman(v)}</div>`).join('')}</div><div class="tg">${teks(i+1)}<b>&amp;</b>${teks(i+16)}</div></div>`;
+  }).join('')+'<div class="info">TAKJIL TADARUS<br>PUTRA &amp; PUTRI</div>';
+  $('info').textContent=th>1447?'Tanggal masih perkiraan sampai sidang isbat.':'';
+}
+(async()=>{try{
+  const [r,a]=await Promise.all([ambil('TajilTadarus',['tahun','masjid','malam','nama_1']),ambil('TajilMulai',['tahun','mulai'])]);
+  regu=r;a.forEach(x=>{const d=tgl(x.mulai);if(d)awal[+x.tahun]=d});
+  const t=Object.keys(awal),q=new URLSearchParams(location.search),kini=new Date();
+  if(!t.length)throw 0;
+  t.forEach(v=>$('th').add(new Option(v+' H',v)));
+  $('th').value=t.includes(q.get('t'))?q.get('t'):t.find(v=>+awal[v]+30*864e5>kini)||t.at(-1);
+  if(q.get('m')==='Ar-Ridwan')$('m').value='Ar-Ridwan';
+  $('th').onchange=$('m').onchange=gambar;gambar();$('cetak').disabled=false;
+}catch(e){$('info').textContent='Google Sheet belum terbaca. Periksa internet lalu muat ulang.'}})();
+$('cetak').onclick=()=>{document.title=`Jadwal Tadarus ${$('m').value} ${$('th').value}H`;print()};
+const pas=()=>$('hal').style.zoom=Math.min(1,innerWidth/820);pas();onresize=pas;
+onbeforeprint=()=>$('hal').style.zoom=1;onafterprint=pas;
+</script></body></html>

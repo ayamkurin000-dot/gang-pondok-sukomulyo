@@ -20,6 +20,14 @@
 <footer><p>Konsumsi atau takjil tadarus se-ikhlasnya, mohon diantar saat tadarus, setelah sholat Tarawih. Ta’mir mengucapkan terima kasih, semoga Allah SWT mencatatnya sebagai amal hasanah dan barokah. Aamiin.</p></footer>
 </main>
 <script src="tajil.js"></script>
+<style>/* tombol Cetak Daftar: kapsul merah 3D dengan ikon printer */
+a.cetak{display:inline-flex;align-items:center;gap:14px;padding:4px 4px 4px 20px;border-radius:999px;border:1px solid #8e1f1f;background:linear-gradient(180deg,#f4caca 0%,#e37d7d 6%,#da4f4f 24%,#d33232 52%,#bf2a2a 70%,#aa2525 84%,#831d1d 100%);box-shadow:inset 0 1px 0 #ffffffaa,0 4px 0 #6c1616,0 7px 10px #0008;color:#fff;font:800 14px/1 Montserrat,system-ui,sans-serif;text-decoration:none;text-shadow:0 1px 2px #5a0f0f}
+a.cetak i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(#fff,#d9d9de);box-shadow:0 2px 3px #0007}
+a.cetak svg{width:18px;height:18px;fill:none;stroke:#aa2525;stroke-width:2.2;stroke-linejoin:round}
+a.cetak:active{transform:translateY(2px);filter:brightness(1.1)}</style>
+<p style="text-align:center;margin:20px"><a class="cetak" href="cetak-tajil.html">Cetak Daftar<i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3M7 14h10v7H7z"/></svg></i></a></p>
+<script>// bawa pilihan masjid & tahun ke halaman cetak
+document.querySelector('a.cetak').onclick=function(){const m=document.querySelector('[aria-label="Pilih masjid"]'),t=document.getElementById('tahun');if(m&&t.value)this.href='cetak-tajil.html?m='+m.value+'&t='+t.value};</script>
 <script src="futur.js"></script>
 </body>
 </html>
